@@ -39,7 +39,7 @@ const HP=[{n:'Abdullah',col:'#3b82f6',base:20,src:'data:image/jpeg;base64,/9j/4A
 HP.forEach(h=>{h.img=new Image();h.img.src=h.src});
 /* difficulty knobs */
 const MAXH=5,RUSH=.72,EXPERT=10,GOAL=d=>Math.min(18,3+Math.round(d*1.2)),PAT=d=>d<=10?23-1.1*d:Math.max(6,12-1.4*(d-10));
-let streak=0,bestStreak=0,dayServed=0,st='home',coins,hearts,day,dayT,cust,tray,hl,ht,lv=[],hs=[],ab,spL=1,NS=3,fx=[],cheer=[0,0,0],pets=[],spawnT,msg,pops=[],bob=0,shake=0,earned,timer=0,AC;
+let streak=0,bestStreak=0,dayServed=0,st='pin',coins,hearts,day,dayT,cust,tray,hl,ht,lv=[],hs=[],ab,spL=1,NS=3,fx=[],cheer=[0,0,0],pets=[],spawnT,msg,pops=[],bob=0,shake=0,earned,timer=0,AC;
 function slide(f1,f2,d,type,vol){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),v=AC.createGain(),n=AC.currentTime;o.type=type;o.frequency.setValueAtTime(f1,n);o.frequency.exponentialRampToValueAtTime(f2,n+d);v.gain.setValueAtTime(.0001,n);v.gain.linearRampToValueAtTime(vol,n+.02);v.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(v);v.connect(AC.destination);o.start(n);o.stop(n+d)}catch(e){}}
 const pop=()=>slide(520,700,.08,'sine',.05),cha=()=>{slide(700,880,.1,'sine',.045);setTimeout(()=>slide(880,1100,.18,'sine',.04),90)},
 wah=()=>slide(380,260,.3,'sine',.05),
@@ -146,7 +146,7 @@ function drawFx(){fx.forEach(p=>{g.globalAlpha=Math.min(1,p.t/15);emo(p.e,p.x,p.
 function tint(){const n=nt(),s=1-Math.abs(2*n-1);g.fillStyle='rgba(49,46,129,'+.26*n+')';g.fillRect(0,56,W,304);g.fillStyle='rgba(251,146,60,'+.14*s+')';g.fillRect(0,56,W,304)}
 function drawLv(){lv.forEach(q=>{const x=q.x+q.d*q.t*3.2,y=254-Math.abs(Math.sin(q.t/3))*8;emo(q.f,x,y,54);q.o.forEach((f,j)=>emo(FL[f],x+q.d*(32+j*20),y+14,24))})}
 function draw(){
-  if(st==='home')return drawHome();
+  if(st==='home'||st==='pin')return drawHome();
   const I=info();
   g.save();if(shake>0)g.translate((Math.random()-.5)*7,0);
   g.fillStyle='#fff1f2';g.fillRect(0,0,W,H);
@@ -231,7 +231,7 @@ addEventListener('keydown',e=>{if(document.getElementById('pin'))return;if(e.cod
 /* parent PIN: any 5 characters containing today's date number (e.g. 27) */
 (function(){const ov=document.getElementById('pin'),inp=document.getElementById('pinin'),err=document.getElementById('pinerr'),box=document.getElementById('pinbox');
  function check(){const v=inp.value.trim().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)),dd=String(new Date().getDate()).padStart(2,'0');
-  if(v.length===5&&v.includes(dd)){ov.remove();cha()}
+  if(v.length===5&&v.includes(dd)){ov.remove();    st='home'; cha()}
   else{err.textContent=v.length<5?'Needs 5 characters':'Oops! Wrong code';inp.value='';box.classList.remove('shk');void box.offsetWidth;box.classList.add('shk');wah()}}
  document.getElementById('pinbtn').addEventListener('click',check);
  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')check()});
